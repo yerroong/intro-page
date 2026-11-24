@@ -13,6 +13,11 @@ export default function Certifications() {
       issuer: "한국TOEIC위원회",
       date: "26.11.14",
     },
+    {
+      name: "제2종 보통운전면허",
+      issuer: "경찰청장",
+      date: "26.11.24",
+    },
   ]
 
   return (
