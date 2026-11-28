@@ -1,4 +1,4 @@
-import { Mail, Instagram, Github, FileText, Phone } from "lucide-react"
+import { Mail, Instagram, Github, BookOpen, Phone } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 
 type ContactItem = {
@@ -36,11 +36,11 @@ const contactInfo: ContactItem[] = [
     color: "bg-gradient-to-r from-gray-700 to-gray-900",
   },
   {
-    icon: <FileText className="h-6 w-6" />,
-    label: "Notion",
-    value: "자기소개 notion",
-    href: "https://www.notion.so/yerin1412/s-Introduction-616b565939a34ca19cacfc0efa979746",
-    color: "bg-gradient-to-r from-orange-400 to-red-500",
+    icon: <BookOpen className="h-6 w-6" />,
+    label: "Velog",
+    value: "velog.io/@wbflqldks90",
+    href: "https://velog.io/@wbflqldks90/posts?tag=%EC%9E%90%EA%B2%A9%EC%A6%9D",
+    color: "bg-gradient-to-r from-teal-400 to-green-500",
   },
 ]
 
