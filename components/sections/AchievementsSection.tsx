@@ -46,7 +46,7 @@ export default function AchievementsSection() {
   const activities = [
     {
       period: "2025.08 ~ 2026.03",
-      title: "LG U+ 유레카 3기 프론트엔드 과정 수료",
+      title: "LG유플러스 유레카 3기 프론트엔드 개발자 과정 수료",
       description: "IT·FE 전반 과정 수료 / 팀 프로젝트 3회 및 수상"
     },
     {
@@ -84,7 +84,7 @@ export default function AchievementsSection() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
       {/* Left Column: Awards + Career */}
-      <div className="space-y-6">
+      <div className="space-y-3">
         {/* Awards */}
         <Card className="shadow-xl border-0 bg-white/80 backdrop-blur-sm">
           <CardContent className="p-6">
