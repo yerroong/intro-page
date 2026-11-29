@@ -11,10 +11,16 @@ export default function AchievementsSection() {
   ]
 
   const awards = [
+      {
+      date: "2026.09",
+      title: "IBK기업은행 35기 IT 청년인턴 우수인턴",
+      organizer: "IBK기업은행",
+      award: "우수인턴"
+    },
     {
       date: "2026.03",
-      title: "LG U+ 유레카 3기 SW 최종융합프로젝트",
-      organizer: "LG 유플러스 X 멀티캠퍼스",
+      title: "LG유플러스 유레카 SW 최종융합프로젝트 경진대회",
+      organizer: "LG유플러스, 멀티캠퍼스",
       award: "최우수상 1등"
     },
     {
@@ -49,7 +55,7 @@ export default function AchievementsSection() {
       description: "개발팀장 / UI 구축 및 AWS 배포·출시·상용화 "
     },
     {
-      period: "2025.03 ~ 2025.08",
+      period: "2025.03 ~ 2025.06",
       title: "인하대 전기전자공학부 생성형AI 연구실 학부연구생",
       description: "생성형 AI 논문 스터디 및 Upstage AI 서비스 수상"
     },
@@ -60,13 +66,18 @@ export default function AchievementsSection() {
     },
     {
       period: "2024.03 ~ 2025.12",
-      title: "멋쟁이 사자처럼 12기 FE 이수 / 13기 운영진",
+      title: "멋쟁이 사자처럼 12기 FE 이수 / 13기 개발 운영진",
       description: "HTML/CSS·JS·React 커리큘럼 이수, 프로젝트 개발 및 운영진 활동"
     },
     {
       period: "2024.01 ~ 2024.12",
       title: "정보통신공학과 학생회장 직무대행 및 학생부회장",
       description: "행사 기획·진행 및 학과 대내외 리스크·이슈 관리"
+    },    
+    {
+      period: "2024.06 ~ 2024.06",
+      title: "차세대반도체컨소시엄 반도체 회로해석 실습 교육 수료",
+      description: "회로 해석 및 실습 교육 이수(16H), 반도체 회로 해석 역량 습득"
     },
   ]
 

@@ -9,7 +9,7 @@ export default function Certifications() {
       date: "25.03.21",
     },
     {
-      name: "토익스피킹(TOEIC Speaking) IH",
+      name: "토익스피킹(TOEIC Speaking) IH(140점)",
       issuer: "한국TOEIC위원회",
       date: "26.11.14",
     },
