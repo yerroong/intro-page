@@ -141,13 +141,13 @@ export default function AchievementsSection() {
       {/* Activities */}
       <Card className="shadow-xl border-0 bg-white/80 backdrop-blur-sm">
         <CardContent className="p-6">
-          <div className="flex items-center gap-3 mb-4">
+          <div className="flex items-center gap-3 mb-10">
             <div className="bg-blue-100 p-3 rounded-full">
               <Users className="h-6 w-6 text-blue-600" />
             </div>
             <h3 className="text-2xl font-bold text-gray-800">Activities</h3>
           </div>
-          <div className="space-y-4 mt-2">
+          <div className="space-y-4">
             {activities.map((activity, index) => (
               <div key={index} className="flex gap-3">
                 <div className="flex-shrink-0 w-32 text-xs font-semibold text-blue-600 pt-1">
