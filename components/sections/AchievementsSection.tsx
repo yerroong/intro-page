@@ -147,7 +147,7 @@ export default function AchievementsSection() {
             </div>
             <h3 className="text-2xl font-bold text-gray-800">Activities</h3>
           </div>
-          <div className="space-y-4">
+          <div className="space-y-4 mt-2">
             {activities.map((activity, index) => (
               <div key={index} className="flex gap-3">
                 <div className="flex-shrink-0 w-32 text-xs font-semibold text-blue-600 pt-1">
