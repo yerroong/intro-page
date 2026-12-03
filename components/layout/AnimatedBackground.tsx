@@ -1,8 +1,5 @@
 "use client"
 
-// AnimatedBackground는 순수 장식 요소이므로 SSR에서 렌더해도 무방.
-// mounted 상태 제거 → 불필요한 리렌더 1회 제거.
-// will-change: transform 으로 GPU 레이어 분리, 애니메이션 레이어 최소화.
 export default function AnimatedBackground() {
   return (
     <div
@@ -46,28 +43,57 @@ export default function AnimatedBackground() {
         />
       </svg>
 
-      {/* 블러 원형 — will-change로 GPU 레이어 분리 */}
+      {/* 블러 원형 — 천천히 나타났다 사라지는 애니메이션 */}
       <div
-        className="absolute top-20 right-20 w-32 h-32 bg-gradient-to-br from-blue-200/20 to-transparent rounded-full blur-xl animate-pulse"
-        style={{ animationDuration: "4s", willChange: "opacity" }}
+        className="absolute top-20 right-20 w-64 h-64 bg-gradient-to-br from-blue-300/30 to-transparent rounded-full blur-3xl animate-slow-pulse"
+        style={{ willChange: "opacity" }}
       />
       <div
-        className="absolute bottom-32 left-20 w-40 h-40 bg-gradient-to-br from-purple-200/20 to-transparent rounded-full blur-xl animate-pulse"
-        style={{ animationDuration: "6s", animationDelay: "2s", willChange: "opacity" }}
+        className="absolute top-32 left-1/2 w-72 h-72 bg-gradient-to-br from-purple-300/25 to-transparent rounded-full blur-3xl animate-slow-pulse"
+        style={{ animationDelay: "4s", willChange: "opacity" }}
+      />
+      <div
+        className="absolute bottom-32 left-20 w-80 h-80 bg-gradient-to-br from-pink-300/20 to-transparent rounded-full blur-3xl animate-slow-pulse"
+        style={{ animationDelay: "8s", willChange: "opacity" }}
+      />
+      <div
+        className="absolute top-1/3 right-1/4 w-56 h-56 bg-gradient-to-br from-indigo-300/25 to-transparent rounded-full blur-3xl animate-slow-pulse"
+        style={{ animationDelay: "12s", willChange: "opacity" }}
+      />
+      {/* 좌우 끝 여백 — 히어로/컨택 섹션 근처 */}
+      <div
+        className="absolute top-1/4 left-5 w-80 h-80 bg-gradient-to-br from-cyan-300/25 to-transparent rounded-full blur-3xl animate-slow-pulse"
+        style={{ animationDelay: "6s", willChange: "opacity" }}
+      />
+      <div
+        className="absolute top-1/3 right-5 w-72 h-72 bg-gradient-to-br from-violet-300/30 to-transparent rounded-full blur-3xl animate-slow-pulse"
+        style={{ animationDelay: "10s", willChange: "opacity" }}
+      />
+      <div
+        className="absolute top-2/3 left-0 w-64 h-64 bg-gradient-to-br from-emerald-300/20 to-transparent rounded-full blur-3xl animate-slow-pulse"
+        style={{ animationDelay: "2s", willChange: "opacity" }}
+      />
+      <div
+        className="absolute bottom-1/4 right-0 w-72 h-72 bg-gradient-to-br from-fuchsia-300/25 to-transparent rounded-full blur-3xl animate-slow-pulse"
+        style={{ animationDelay: "14s", willChange: "opacity" }}
       />
 
-      {/* 핑 닷 */}
+      {/* 핑 닷 — 더 많이 */}
       <div
-        className="absolute top-1/4 left-1/4 w-2 h-2 bg-blue-400/40 rounded-full animate-ping"
+        className="absolute top-1/4 left-1/4 w-2 h-2 bg-blue-400/50 rounded-full animate-ping"
         style={{ willChange: "transform, opacity" }}
       />
       <div
-        className="absolute top-3/4 right-1/3 w-1.5 h-1.5 bg-purple-400/40 rounded-full animate-ping"
+        className="absolute top-3/4 right-1/3 w-1.5 h-1.5 bg-purple-400/50 rounded-full animate-ping"
         style={{ animationDelay: "1s", willChange: "transform, opacity" }}
       />
       <div
-        className="absolute bottom-1/4 left-1/3 w-2.5 h-2.5 bg-pink-400/40 rounded-full animate-ping"
+        className="absolute bottom-1/4 left-1/3 w-2.5 h-2.5 bg-pink-400/50 rounded-full animate-ping"
         style={{ animationDelay: "2s", willChange: "transform, opacity" }}
+      />
+      <div
+        className="absolute top-1/2 right-1/2 w-2 h-2 bg-indigo-400/50 rounded-full animate-ping"
+        style={{ animationDelay: "3s", willChange: "transform, opacity" }}
       />
 
       {/* 그리드 오버레이 */}

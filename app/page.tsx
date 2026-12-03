@@ -27,12 +27,12 @@ export default function Home() {
       <Navigation />
       <SideNavigation />
 
-      <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 relative z-10">
-        <section id="intro" className="py-12 sm:py-16">
+      <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 relative z-10">
+        <section id="intro" className="py-2 sm:py-3">
           <HeroSection />
         </section>
 
-        <section id="contact" className="py-6 sm:py-8">
+        <section id="contact" className="py-4 sm:py-5">
           <ContactSection />
         </section>
 

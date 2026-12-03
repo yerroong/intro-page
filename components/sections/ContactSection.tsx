@@ -1,4 +1,7 @@
-import { Mail, Instagram, Github, BookOpen, Phone } from "lucide-react"
+"use client"
+
+import { useState, useEffect, useCallback } from "react"
+import { Mail, Instagram, Github, BookOpen, Phone, ChevronDown } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 
 type ContactItem = {
@@ -45,46 +48,69 @@ const contactInfo: ContactItem[] = [
 ]
 
 export default function ContactSection() {
-  return (
-    <Card className="shadow-md border border-gray-200 bg-white">
-      <CardContent className="p-4 sm:p-6">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-          {contactInfo.map((contact) => {
-            const inner = (
-              <>
-                <div className={`${contact.color} p-3 rounded-full text-white shadow-md group-hover:shadow-lg transition-shadow duration-300`}>
-                  {contact.icon}
-                </div>
-                <div className="text-center">
-                  <p className="text-sm text-gray-600 font-semibold mb-1">{contact.label}</p>
-                  <p className={`font-semibold text-gray-800 text-sm transition-colors ${contact.href ? "group-hover:text-blue-600" : ""}`}>
-                    {contact.value}
-                  </p>
-                </div>
-              </>
-            )
+  const [showScrollIndicator, setShowScrollIndicator] = useState(true)
 
-            return contact.href ? (
-              <a
-                key={contact.label}
-                href={contact.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col items-center gap-3 p-4 rounded-lg hover:shadow-lg transition-all duration-300"
-              >
-                {inner}
-              </a>
-            ) : (
-              <div
-                key={contact.label}
-                className="group flex flex-col items-center gap-3 p-4 rounded-lg"
-              >
-                {inner}
-              </div>
-            )
-          })}
+  const handleScroll = useCallback(() => {
+    setShowScrollIndicator(window.scrollY <= 200)
+  }, [])
+
+  useEffect(() => {
+    window.addEventListener("scroll", handleScroll, { passive: true })
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [handleScroll])
+
+  return (
+    <div>
+      <Card className="shadow-md border border-gray-200 bg-white">
+        <CardContent className="p-4 sm:p-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+            {contactInfo.map((contact) => {
+              const inner = (
+                <>
+                  <div className={`${contact.color} p-3 rounded-full text-white shadow-md group-hover:shadow-lg transition-shadow duration-300`}>
+                    {contact.icon}
+                  </div>
+                  <div className="text-center">
+                    <p className="text-sm text-gray-600 font-semibold mb-1">{contact.label}</p>
+                    <p className={`font-semibold text-gray-800 text-sm transition-colors ${contact.href ? "group-hover:text-blue-600" : ""}`}>
+                      {contact.value}
+                    </p>
+                  </div>
+                </>
+              )
+
+              return contact.href ? (
+                <a
+                  key={contact.label}
+                  href={contact.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col items-center gap-3 p-4 rounded-lg hover:shadow-lg transition-all duration-300"
+                >
+                  {inner}
+                </a>
+              ) : (
+                <div
+                  key={contact.label}
+                  className="group flex flex-col items-center gap-3 p-4 rounded-lg"
+                >
+                  {inner}
+                </div>
+              )
+            })}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* 스크롤 인디케이터 — 카드 바깥 아래, 완전 중앙 */}
+      {showScrollIndicator && (
+        <div className="w-full flex justify-center mt-6 animate-bounce">
+          <div className="flex flex-col items-center text-gray-400 hover:text-gray-600 transition-colors">
+            <span className="text-xs mb-1 font-medium tracking-wide">Scroll Down</span>
+            <ChevronDown className="h-5 w-5" />
+          </div>
         </div>
-      </CardContent>
-    </Card>
+      )}
+    </div>
   )
 }

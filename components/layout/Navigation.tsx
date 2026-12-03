@@ -8,7 +8,7 @@ import { useActiveSection } from "@/hooks/use-active-section"
 
 const menuItems = [
   { name: "기술",      href: "#about",          id: "about"          },
-  { name: "Certifications", href: "#certifications", id: "certifications" },
+  { name: "자격",      href: "#certifications", id: "certifications" },
   { name: "활동",      href: "#awards",         id: "awards"         },
   { name: "프로젝트",  href: "#projects",       id: "projects"       },
 ] as const
