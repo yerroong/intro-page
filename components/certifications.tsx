@@ -23,10 +23,9 @@ const professionalCerts: CertItem[] = [
     date: "25.03.21",
   },
   {
-    name: "(예정) 정보처리기사",
+    name: "정보처리기사",
     issuer: "한국산업인력공단",
     date: "26.12.18",
-    pending: true,
   },
 ]
 
